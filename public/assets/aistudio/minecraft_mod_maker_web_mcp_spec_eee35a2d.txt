@@ -1,0 +1,278 @@
+# Minecraft Mod Maker — Web MCP Server Specification
+
+Build a complete AI-powered Minecraft Mod Maker with an MCP server.
+
+## 1. Strict technology requirements
+- Backend: Node.js only.
+- Frontend: HTML, CSS, and vanilla JavaScript only.
+- Use CommonJS (`require` and `module.exports`).
+- Do not use Vite, React, Vue, Angular, Next.js, TypeScript, or other frontend frameworks.
+- No build step should be required.
+- Start directly with `node index.js`.
+- Support Render and similar Node.js hosting.
+- Listen on `0.0.0.0` and use `process.env.PORT`.
+- Serve the frontend directly from the Node.js application.
+
+## 2. Database
+Use MongoDB with exactly one required environment variable:
+- `MONGODB_URI`
+
+Do not require separate environment variables for the database name, username, or password. Use the URI and sensible application defaults.
+
+Persist:
+- Users and account settings.
+- Projects and project configuration.
+- Project files and file metadata.
+- Textures, sprites, models, and drawing data.
+- Version history and backups.
+- AI generation history.
+- Export history.
+
+Include connection handling, validation, indexes where appropriate, and clear database error handling.
+
+## 3. Web MCP server
+Implement a real MCP server with multiple focused tools, not one generic tool. Tools must validate inputs, enforce project ownership/access, return structured results, and report errors clearly.
+
+### Project tools
+- `create_project`
+- `delete_project`
+- `duplicate_project`
+- `list_projects`
+- `inspect_project`
+- `update_project`
+- `configure_project`
+- `import_project`
+- `export_project`
+- `get_project_tree`
+- `restore_project_version`
+
+### File and folder tools
+- `create_file`
+- `read_file`
+- `update_file`
+- `delete_file`
+- `rename_file`
+- `copy_file`
+- `move_file`
+- `search_files`
+- `list_files`
+- `create_folder`
+- `delete_folder`
+- `read_multiple_files`
+- `batch_file_operations`
+- `get_file_metadata`
+
+### Minecraft content tools
+- `create_block`
+- `create_item`
+- `create_entity`
+- `create_weapon`
+- `create_armor`
+- `create_recipe`
+- `create_loot_table`
+- `create_function`
+- `create_particle`
+- `create_animation`
+- `create_sound_definition`
+- `create_structure`
+- `create_behavior`
+- `create_resource_pack`
+- `create_behavior_pack`
+
+### Validation and build tools
+- `validate_project`
+- `validate_json`
+- `validate_manifest`
+- `check_compatibility`
+- `inspect_errors`
+- `fix_validation_error`
+- `build_project`
+- `export_project`
+- `get_build_status`
+
+### Tool response format
+Return structured results containing:
+- `success`
+- `message`
+- `project_id` when relevant
+- `file_path` or affected file paths when relevant
+- `data` containing the result
+- `errors` and `warnings` when relevant
+
+Do not report an operation as successful unless it actually completed.
+
+## 4. Minecraft compatibility
+Support:
+- Minecraft Bedrock Edition.
+- Minecraft Java Edition.
+- Resource packs.
+- Behavior packs.
+- Add-ons.
+- Custom blocks and items.
+- Custom entities and mobs.
+- Recipes and loot tables.
+- Functions and commands.
+- Components and events.
+- Animations and animation controllers.
+- Particles and sounds.
+- Custom models and structures.
+
+Use version-aware templates and validation. Keep Bedrock and Java project formats separate. Clearly identify features that are unsupported for a selected edition or game version. Do not claim that a project is compiled or tested unless the relevant validation/build process actually ran.
+
+## 5. Advanced pixel-art and texture editor
+Create a professional drawing editor accessible from the web UI and through AI MCP tools.
+
+### Drawing features
+- Pixel brush and eraser.
+- Line, rectangle, and circle tools.
+- Flood fill.
+- Eyedropper and color picker.
+- Selection and move tools.
+- Layers, layer ordering, visibility, and opacity.
+- Copy and paste.
+- Undo and redo.
+- Zoom and pan.
+- Optional pixel grid.
+- Custom color palettes.
+- Transparent backgrounds.
+- PNG import and export.
+- Canvas resize and crop.
+
+### Canvas sizes
+Support presets:
+- 16x16
+- 32x32
+- 64x64
+- 128x128
+- 256x256
+- 512x512
+- 1024x1024
+- 2048x2048
+
+Also support custom dimensions within configurable safe limits. Do not restrict detailed textures to 16x16. Optimize memory and rendering for large canvases, and warn before operations that may use substantial memory.
+
+### AI drawing MCP tools
+- `create_canvas`
+- `resize_canvas`
+- `draw_pixel`
+- `draw_line`
+- `draw_rectangle`
+- `draw_circle`
+- `fill_area`
+- `erase_pixels`
+- `set_pixel_color`
+- `get_pixel`
+- `get_canvas_data`
+- `create_layer`
+- `delete_layer`
+- `merge_layers`
+- `set_layer_visibility`
+- `set_layer_opacity`
+- `undo_drawing`
+- `redo_drawing`
+- `import_image`
+- `export_png`
+- `generate_texture`
+- `generate_palette`
+- `preview_texture`
+
+The AI must be able to perform actual pixel edits and inspect canvas data, not merely return a textual description of an image. Support efficient region/batch drawing operations for complex textures.
+
+## 6. 3D model editor
+Provide:
+- Cube creation and deletion.
+- Position, rotation, and scale editing.
+- Bone hierarchy and pivots.
+- UV mapping.
+- Texture assignment.
+- Model hierarchy/outliner.
+- Model preview and camera controls.
+- Animation timeline and keyframes where supported.
+- Import and export for supported Minecraft model formats.
+- Bedrock entity geometry support.
+- Java model support where applicable.
+
+Clearly distinguish formats and features by edition. Do not silently convert incompatible models.
+
+## 7. AI-assisted mod generation
+Allow connected AI models to build complete Minecraft projects through MCP tools.
+
+A typical workflow:
+1. Create a project.
+2. Select edition and Minecraft version.
+3. Create the directory structure.
+4. Generate complete code and configuration files.
+5. Create textures using the drawing tools.
+6. Create models and animations.
+7. Configure item, block, and entity behavior.
+8. Generate recipes, loot tables, and other content.
+9. Validate the project.
+10. Fix reported errors.
+11. Preview supported assets.
+12. Export the project.
+
+The AI must be able to inspect existing files before editing them. Support large projects and multi-file operations. Avoid overwriting user work without an explicit instruction or a recoverable backup.
+
+## 8. File-by-file delivery
+IMPORTANT: Generated files must be available individually, one by one.
+
+For every generated file, show:
+- Exact relative file path.
+- File name and extension.
+- File size.
+- File type.
+- Current version.
+- File content or a suitable preview.
+- Individual download action.
+- Individual update and delete actions, subject to permission checks.
+
+Do not combine all file contents into one huge response. Deliver each file separately and preserve its exact path and contents.
+
+Also provide a ZIP export for users who want the complete project. ZIP export is an additional option, not a replacement for individual file delivery.
+
+## 9. Project workspace UI
+Create a polished, responsive, dark-themed interface with:
+- Dashboard and project cards.
+- Project creation wizard.
+- Edition/version selector.
+- File explorer.
+- Code editor with syntax highlighting if practical without a frontend framework.
+- Texture/pixel editor.
+- 3D model workspace.
+- Asset library.
+- Validation/error panel.
+- Build/export panel.
+- AI activity and tool-call history.
+- Project settings and version history.
+
+Keep the interface usable on mobile screens as well as desktop. Include loading, empty, success, and error states. Avoid decorative controls that do not work.
+
+## 10. Security and reliability
+- Validate every tool argument on the server.
+- Prevent path traversal and access outside the selected project.
+- Enforce authentication and project-level permissions where accounts are implemented.
+- Apply upload size and file type limits.
+- Sanitize user-provided names and paths.
+- Add reasonable request limits and timeouts.
+- Do not expose secrets or the MongoDB URI to the browser or logs.
+- Back up files before destructive edits.
+- Make batch operations report per-file success or failure.
+- Handle malformed JSON and invalid project structures safely.
+
+## 11. Testing and documentation
+Include:
+- MCP tool tests.
+- API route tests.
+- File operation and path-safety tests.
+- Pixel drawing operation tests.
+- MongoDB connection/error tests.
+- Minecraft format validation tests.
+- A README with setup, environment configuration, local run instructions, deployment instructions, and MCP connection configuration.
+- An `.env.example` containing only `MONGODB_URI=` (plus non-secret explanatory comments if needed).
+
+## 12. Completion requirements
+Deliver a complete working application, not a mockup or UI-only prototype.
+
+Do not leave placeholder buttons, fake tool results, unfinished routes, or empty tool implementations. Every advertised feature must either work or be clearly marked as unsupported.
+
+Provide the full source project, with files delivered individually and an optional ZIP export. Include clear setup instructions and verify the application starts with `node index.js`.

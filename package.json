@@ -1,0 +1,22 @@
+{
+  "name": "minecraft-mod-maker-mcp",
+  "private": true,
+  "version": "1.0.0",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node index.js",
+    "start": "node index.js",
+    "build": "node scripts/check-syntax.js",
+    "lint": "node scripts/check-syntax.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "jszip": "^3.10.2",
+    "mongodb": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "three": "^0.188.0"
+  }
+}
